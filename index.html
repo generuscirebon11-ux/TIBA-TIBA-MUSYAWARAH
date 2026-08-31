@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Musyawarah RAB - Generus Cirebon</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #1a2b4c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .action-bar {
+            margin-bottom: 20px;
+        }
+        .btn-download {
+            background-color: #0056b3;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 86, 179, 0.2);
+            transition: background 0.2s ease;
+        }
+        .btn-download:hover {
+            background-color: #003d80;
+        }
+        
+        /* Container Desain Minimalis Biru-Putih */
+        #capture-area {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 12px;
+            border-top: 8px solid #0056b3;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #e1e8ed;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .header-title h1 {
+            font-size: 22px;
+            color: #0056b3;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .header-title p {
+            font-size: 13px;
+            color: #4a5568;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        .header-meta {
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .section-title {
+            font-size: 15px;
+            color: #0056b3;
+            background-color: #ebf3fa;
+            padding: 8px 12px;
+            border-left: 4px solid #0056b3;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        td {
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .subtotal-row td {
+            font-weight: 600;
+            background-color: #f8fafc;
+            color: #0056b3;
+        }
+
+        .note-box {
+            font-size: 13px;
+            color: #475569;
+            padding: 10px 12px;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .grand-total-container {
+            margin-top: 30px;
+            background-color: #0056b3;
+            color: #ffffff;
+            padding: 16px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .grand-total-label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .grand-total-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="action-bar">
+        <button class="btn-download" onclick="downloadJPEG()">Simpan Hasil (JPEG)</button>
+    </div>
+
+    <div id="capture-area">
+        <div class="header">
+            <div class="header-title">
+                <h1>TIBA TIBA MUSYAWARAH</h1>
+                <p>By Generus Cirebon</p>
+            </div>
+            <div class="header-meta">
+                <div id="current-date">--</div>
+                <div id="current-time">--</div>
+            </div>
+        </div>
+
+        <div class="section-title">1. HADIAH LOMBA MEMASAK</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kategori / Pemenang</th>
+                    <th>Rincian Hadiah</th>
+                    <th class="text-right">Biaya (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Juara 1</td>
+                    <td>Kompor + Teflon</td>
+                    <td class="text-right num-val">200000</td>
+                </tr>
+                <tr>
+                    <td>Juara 2</td>
+                    <td>Kompor</td>
+                    <td class="text-right num-val">150000</td>
+                </tr>
+                <tr>
+                    <td>Juara 3</td>
+                    <td>Pisau / Teflon</td>
+                    <td class="text-right num-val">100000</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="2">Total Lomba Memasak</td>
+                    <td class="text-right" id="subtotal-memasak">0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">2. HADIAH LOMBA FGD</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kategori</th>
+                    <th>Rincian Item</th>
+                    <th class="text-right">Biaya (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Juara 1</td>
+                    <td>Buku (15k x 10), Pena, Stabilo (3k x 10), Snack</td>
+                    <td class="text-right num-val">260000</td>
+                </tr>
+                <tr>
+                    <td>Juara 2</td>
+                    <td>Buku (15k x 10), Pena, Stabilo (3k x 10), Snack</td>
+                    <td class="text-right num-val">240000</td>
+                </tr>
+                <tr>
+                    <td>Juara 3</td>
+                    <td>Buku (15k x 10), Pena, Snack</td>
+                    <td class="text-right num-val">210000</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="2">Total Lomba FGD</td>
+                    <td class="text-right" id="subtotal-fgd">0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">3. DOORPRIZE & GAMES</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Alokasi</th>
+                    <th>Keterangan</th>
+                    <th class="text-right">Biaya (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Doorprize</td>
+                    <td>Memakai souvenir CAI / Dianggarkan</td>
+                    <td class="text-right num-val">100000</td>
+                </tr>
+                <tr>
+                    <td>Games</td>
+                    <td>Alokasi Kegiatan Games</td>
+                    <td class="text-right num-val">300000</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td colspan="2">Total Doorprize & Games</td>
+                    <td class="text-right" id="subtotal-other">0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">4. CATATAN / STATUS AGENDALAIN</div>
+        <div class="note-box">
+            <strong>Renungan:</strong> Menunggu konfirmasi dari PJ.
+        </div>
+
+        <div class="grand-total-container">
+            <div class="grand-total-label">TOTAL ESTIMASI RAB</div>
+            <div class="grand-total-value" id="grand-total">Rp 0</div>
+        </div>
+
+        <div class="footer">
+            Dokumen Otomatis Hasil Musyawarah • Generus Cirebon
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk format angka ke Rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+        }
+
+        // Kalkulasi Total RAB Otomatis
+        function calculateRAB() {
+            const numElements = document.querySelectorAll('.num-val');
+            let totalMemasak = 200000 + 150000 + 100000;
+            let totalFGD = 260000 + 240000 + 210000;
+            let totalOther = 100000 + 300000;
+            let grandTotal = totalMemasak + totalFGD + totalOther;
+
+            // Format angka tabel
+            numElements.forEach(el => {
+                const val = parseFloat(el.innerText);
+                if (!isNaN(val)) {
+                    el.innerText = formatRupiah(val);
+                }
+            });
+
+            // Set Subtotal & Grand Total
+            document.getElementById('subtotal-memasak').innerText = formatRupiah(totalMemasak);
+            document.getElementById('subtotal-fgd').innerText = formatRupiah(totalFGD);
+            document.getElementById('subtotal-other').innerText = formatRupiah(totalOther);
+            document.getElementById('grand-total').innerText = formatRupiah(grandTotal);
+        }
+
+        // Tanggal dan Jam Real-Time
+        function updateDateTime() {
+            const now = new Date();
+            const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', optionsDate);
+            const timeString = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
+            
+            document.getElementById('current-date').innerText = dateString;
+            document.getElementById('current-time').innerText = timeString;
+        }
+
+        // Fitur Save Area ke JPEG
+        function downloadJPEG() {
+            const target = document.getElementById('capture-area');
+            html2canvas(target, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Hasil_Musyawarah_RAB_Generus_Cirebon.jpg';
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+                link.click();
+            });
+        }
+
+        // Inisialisasi awal
+        window.onload = function() {
+            calculateRAB();
+            updateDateTime();
+        };
+    </script>
+</body>
+</html>
